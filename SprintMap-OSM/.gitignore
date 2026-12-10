@@ -1,0 +1,24 @@
+# Python environment (rebuilt on each PC by Make Sprint Map.bat)
+.venv/
+__pycache__/
+*.pyc
+
+# Your maps, downloaded OpenStreetMap data and Esri aerial photos (photos must not be shared)
+output/*
+!output/README.txt
+
+# LiDAR and DTM files (large - everyone downloads their own)
+lidar/*
+!lidar/PUT_LIDAR_FILES_HERE.txt
+dtm/*
+!dtm/PUT_DTM_FILES_HERE.txt
+
+# Your own map areas: only the example and the template are shared
+areas/*
+!areas/my_area.yaml
+!areas/North_Dean_Woods.yaml
+
+# Backups and zips
+*.zip
+*.bak
+_before_aerial/

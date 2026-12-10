@@ -1,0 +1,51 @@
+# ---------------------------------------------------------------------------------------------
+#  Settings for ONE map area.  Copy this file, rename the copy (e.g. "park_run.yaml") and edit it.
+#  Lines starting with # are comments and are ignored.  See Instructions.html for help.
+# ---------------------------------------------------------------------------------------------
+
+# EXAMPLE AREA - needs the free Environment Agency LiDAR tile SE0520 in the lidar folder (see Instructions.html)
+# Name used for the map file and the output folder (letters, numbers, _ and - only)
+name: North_Dean_Woods
+
+# ---- WHERE IS THE MAP?  Use ONE of the three ways below (put # in front of the others) ----
+
+# 1) Centre point + size in metres.  The centre can be an OS grid reference ...
+centre: "SE 08468 22147"          # North Dean Wood, Greetland (Calderdale)
+#    ... or latitude, longitude (e.g. copied from Google Maps):
+# centre: [53.7255, -1.9592]
+size: [1040, 720]          # width, height in metres.  At 1:4000, 1040 x 720 m = 260 x 180 mm (A4 landscape)
+                           # A4 portrait: [720, 1040]   A3 landscape: [1560, 1080]
+
+# 2) Corners in British National Grid metres: [east min, north min, east max, north max]
+# extent: [402510, 425765, 403410, 426405]
+
+# 3) Corners in degrees: [west, south, east, north]  (e.g. from the Export page on openstreetmap.org)
+# bbox_latlon: [-1.9665, 53.7225, -1.9525, 53.7283]
+
+# Map grid.  27700 = British National Grid (use this in Great Britain).
+# Outside Great Britain use: auto   (the right UTM zone is picked for you)
+crs: 27700
+
+# Aerial photo: ask (show the list), auto (newest leaf-off photo), a date such as 2021-04-19, or off
+aerial: auto
+
+# ---- TERRAIN (optional but recommended - without it there are no contours or cliffs) ----
+lidar: ../lidar            # folder with LiDAR point clouds (.laz / .las).  Only files covering the map are used.
+dtm: ../dtm                # used only if no LiDAR covers the map: folder of DTM GeoTIFF (.tif) / .asc files
+
+# ---- OPENSTREETMAP ----
+# Normally the data is downloaded every time you build the map. To use a file you saved instead
+# (e.g. map.osm from the Export button on openstreetmap.org), remove the # below and give its path:
+# osm_file: ../my_area.osm
+
+osm:
+  residential_as_gardens: false   # true = treat ground in housing areas that has nothing else mapped as
+                                  #        private gardens (520, olive green). Good for housing estates; CHECK it.
+  trees: true                     # draw single trees (natural=tree) outside woods as 417
+  rock: false                     # true = draw OSM bare rock / scree / stones (214 / 210 / 205)
+  wall_impassable_height: 1.5     # m; OSM walls tagged with a height at least this -> 515 impassable
+
+# ---- MAP SETTINGS (the defaults suit ISSprOM 2019-2 sprint maps; change only if you need to) ----
+scale: 4000
+contour_interval: 2.5      # m  (ISSprOM: 2 or 2.5 m).  Index contour every 5th, form lines at half.
+declination: 0.0           # magnetic declination; easier: in OOM use Map > Georeferencing > Declination: Lookup

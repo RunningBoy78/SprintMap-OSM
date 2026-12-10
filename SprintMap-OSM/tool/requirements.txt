@@ -1,0 +1,10 @@
+laspy[lazrs]
+numpy
+scipy
+scikit-image
+shapely
+rasterio
+pyproj
+pillow
+pyyaml
+matplotlib

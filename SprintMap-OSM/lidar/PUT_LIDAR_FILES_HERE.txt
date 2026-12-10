@@ -1,0 +1,10 @@
+Put LiDAR point cloud files (.laz or .las) for your map area in this folder (sub-folders are fine).
+The tool reads only the files that cover the map, so you can keep several areas' files here.
+
+England: Defra Survey Data Download - https://environment.data.gov.uk/DefraDataDownload/?Mode=survey
+         choose "National LIDAR Programme Point Cloud" (5 km tiles, e.g. SE0025).
+         If you build a map without LiDAR, the tool prints the names of the tiles you need.
+Scotland: https://remotesensingdata.gov.scot/     Wales: https://datamap.gov.wales/
+
+No point cloud?  Put a DTM (GeoTIFF .tif) in the "dtm" folder instead - you get contours but no LiDAR vegetation.
+See Instructions.html.

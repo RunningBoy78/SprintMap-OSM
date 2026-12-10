@@ -1,0 +1,4 @@
+Only needed if you have NO LiDAR point cloud for the area.
+Put 1 m DTM rasters (GeoTIFF .tif or .asc), e.g. "LIDAR Composite DTM 1m" or "National LIDAR Programme DTM"
+from https://environment.data.gov.uk/DefraDataDownload/?Mode=survey, in this folder.
+They give contours, form lines and cliffs, but no vegetation (green) from LiDAR.

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint Map from OpenStreetMap – Instructions</title>
+<style>
+  :root {
+    --ink: #1d2329; --muted: #5b6670; --line: #dde3e8; --bg: #fbfaf7; --card: #ffffff;
+    --orange: #e8731c; --brown: #b8682a; --green: #3f9a3f; --blue: #2a86c9; --olive: #9a9a4a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: #20272e; color: #fff; padding: 44px 24px 36px; position: relative; overflow: hidden; }
+  header::after { content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px;
+    border-radius: 50%; border: 22px solid var(--orange); opacity: .9; }
+  header::before { content: ""; position: absolute; right: 30px; top: 30px; width: 80px; height: 80px;
+    background: linear-gradient(135deg, #fff 50%, var(--orange) 50%); opacity: .95; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+  header .wrap { padding: 0; position: relative; z-index: 1; }
+  h1 { margin: 0 0 8px; font-size: 34px; line-height: 1.2; letter-spacing: -.3px; }
+  header p { margin: 0; color: #c9d1d8; max-width: 620px; font-size: 17px; }
+  nav { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  nav .wrap { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 24px; font-size: 14px; }
+  nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+  nav a:hover { color: var(--orange); }
+  main { padding: 12px 0 60px; }
+  section { margin-top: 40px; }
+  h2 { font-size: 24px; margin: 0 0 12px; padding-top: 8px; display: flex; align-items: center; gap: 12px; }
+  h2 .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 17px; }
+  h3 { font-size: 18px; margin: 22px 0 6px; }
+  p, li { max-width: 760px; }
+  a { color: var(--blue); }
+  code, kbd, .path { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: 14px; }
+  code { background: #eef1f4; padding: 1px 5px; border-radius: 4px; }
+  kbd { border: 1px solid #c4ccd3; border-bottom-width: 2px; background: #fff; padding: 0 5px; border-radius: 4px; }
+  pre { background: #20272e; color: #e8edf1; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+  pre .c { color: #8fa1b0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 14px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .grid .card { margin: 0; }
+  .card h3 { margin-top: 0; }
+  .tip, .warn { border-left: 4px solid var(--green); background: #f1f8ef; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+  .warn { border-color: var(--orange); background: #fdf3ea; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 15px; margin: 12px 0; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f2f4f6; font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td code { white-space: nowrap; }
+  .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; border: 1px solid rgba(0,0,0,.15); }
+  .tree { font-family: Consolas, Menlo, monospace; font-size: 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; line-height: 1.7; white-space: pre; overflow-x: auto; }
+  .tree b { color: var(--orange); font-weight: 600; }
+  .tree i { color: var(--muted); font-style: normal; }
+  ol.steps { padding-left: 22px; }
+  ol.steps li { margin: 6px 0; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 24px 0 40px; }
+  @media print { nav { display: none; } header::after, header::before { display: none; } section { break-inside: avoid-page; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Sprint map from OpenStreetMap</h1>
+    <p>Makes a 1:4000 sprint orienteering base map (ISSprOM 2019-2) for OpenOrienteering Mapper from OpenStreetMap,
+       with contours, cliffs and vegetation from LiDAR if you have it.</p>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#what">What you get</a><a href="#setup">Set up</a><a href="#area">Choose the area</a>
+  <a href="#lidar">LiDAR</a><a href="#run">Make the map</a><a href="#oom">Open in OOM</a>
+  <a href="#symbols">Where things come from</a><a href="#check">Checking</a><a href="#settings">Settings</a>
+  <a href="#problems">Problems</a><a href="#licence">Licences</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="what">
+  <h2>What you get</h2>
+  <p>You say where the map is. The tool downloads the OpenStreetMap (OSM) data for that area, converts it to
+     ISSprOM 2019-2 symbols and writes an <code>.omap</code> file that opens in
+     <a href="https://www.openorienteering.org/apps/mapper/">OpenOrienteering Mapper</a> (OOM, free).</p>
+  <div class="grid">
+    <div class="card"><h3>From OpenStreetMap</h3>Buildings, roads and pavements as paved areas, paths and tracks,
+      steps, walls, fences, hedges, water, marsh, woods, heath and scrub, private areas, railways, power lines,
+      cliffs and point features such as wells, springs, masts and monuments.</div>
+    <div class="card"><h3>From LiDAR (optional)</h3>2.5 m contours with index contours, 1.25 m form lines,
+      rock cliffs, retaining walls with their heights, forest and green undergrowth, plus hillshade, slope and
+      vegetation images to trace over in OOM.</div>
+    <div class="card"><h3>Aerial photo (optional)</h3>A georeferenced photo of the area from Esri World Imagery
+      Wayback. You choose which photo by the date it was taken, so you can pick a winter (leaf-off) one. It is
+      added to the map as a template to trace over.</div>
+    <div class="card"><h3>Still needs you</h3>It is a <b>base map</b>. OSM is good on buildings and roads but
+      often misses walls, fences, gardens and small paths. Field check everything before you use it for an event.</div>
+  </div>
+</section>
+
+<section id="setup">
+  <h2><span class="n">1</span>Set up (once)</h2>
+  <ol class="steps">
+    <li>Copy the <b>SprintMap OSM</b> folder anywhere on your Windows PC, for example into <span class="path">Documents</span>.
+        If you were sent a .zip, right-click it and choose <b>Extract All</b> first.</li>
+    <li>Install <b>Python 3.13</b> from <a href="https://www.python.org/downloads/">python.org/downloads</a>.
+        In the installer, tick <b>“Add python.exe to PATH”</b>. Use the normal 64-bit (x64) installer, even on an ARM (Snapdragon) PC.</li>
+    <li>Install <a href="https://www.openorienteering.org/apps/mapper/">OpenOrienteering Mapper</a> to view and edit the maps.</li>
+  </ol>
+  <p>The folder looks like this:</p>
+  <div class="tree"><b>SprintMap OSM</b>
+├── <b>Make Sprint Map.bat</b>     <i>← double-click this to make a map</i>
+├── Instructions.html       <i>← this page</i>
+├── areas\                  <i>← one .yaml settings file per map area</i>
+│   └── my_area.yaml        <i>← example: copy and edit it</i>
+├── lidar\                  <i>← put LiDAR .laz files here (optional)</i>
+├── dtm\                    <i>← or DTM .tif files, if you have no .laz</i>
+├── output\                 <i>← each map you make appears here in a new folder</i>
+└── tool\                   <i>← the program (no need to touch it)</i></div>
+  <p>The first time you make a map, the tool installs the Python packages it needs into a <code>.venv</code> folder.
+     That takes a few minutes and needs the internet. After that it starts straight away.</p>
+</section>
+
+<section id="area">
+  <h2><span class="n">2</span>Choose the map area</h2>
+  <ol class="steps">
+    <li>In the <span class="path">areas</span> folder, copy <code>my_area.yaml</code> and rename the copy, for example
+        <code>town_park.yaml</code>. One file per map area.</li>
+    <li>Open it with Notepad (right-click → <b>Open with</b> → Notepad).</li>
+    <li>Change <code>name:</code> to a name for the map (letters, numbers, <code>_</code> and <code>-</code>, no spaces).</li>
+    <li>Set where the map is, using <b>one</b> of these (put <code>#</code> at the start of the lines you don't use):</li>
+  </ol>
+  <table>
+    <tr><th>Option</th><th>Example</th><th>Where to get it</th></tr>
+    <tr><td><b>Centre and size</b> (easiest)</td>
+        <td><code>centre: "SE 02960 26085"</code><br><code>size: [1040, 720]</code></td>
+        <td>OS grid reference of the middle of the map (e.g. from <a href="https://gridreferencefinder.com/">gridreferencefinder.com</a>),
+            or latitude and longitude: <code>centre: [53.7255, -1.9592]</code> (right-click a spot in Google Maps to copy it).
+            <code>size</code> is width and height in metres.</td></tr>
+    <tr><td><b>Corners in metres</b></td><td><code>extent: [402510, 425765, 403410, 426405]</code></td>
+        <td>British National Grid easting/northing of the south-west and north-east corners.</td></tr>
+    <tr><td><b>Corners in degrees</b></td><td><code>bbox_latlon: [-1.9665, 53.7225, -1.9525, 53.7283]</code></td>
+        <td>West, south, east, north. On <a href="https://www.openstreetmap.org/export">openstreetmap.org/export</a>
+            choose “Manually select a different area” and read the four numbers.</td></tr>
+  </table>
+  <h3>How big?</h3>
+  <p>At 1:4000, 1 mm on paper is 4 m on the ground. Some useful sizes:</p>
+  <table>
+    <tr><th>Paper</th><th><code>size:</code> in metres</th><th>Printed map area</th></tr>
+    <tr><td>A4 landscape</td><td><code>[1040, 720]</code></td><td>260 × 180 mm</td></tr>
+    <tr><td>A4 portrait</td><td><code>[720, 1040]</code></td><td>180 × 260 mm</td></tr>
+    <tr><td>A3 landscape</td><td><code>[1560, 1080]</code></td><td>390 × 270 mm</td></tr>
+  </table>
+  <div class="tip"><b>Aerial photo:</b> you don't need to add anything to the .yaml file. The tool asks you which
+    photo you want when you make the map (see <a href="#aerial">Aerial photo template</a>). Add
+    <code>aerial: off</code> if you never want one for this area, or <code>aerial: 2023-03-14</code> to always use
+    the photo taken on that date.</div>
+  <div class="tip"><b>Outside Great Britain?</b> Set <code>crs: auto</code> and give the centre as
+    <code>[latitude, longitude]</code> or use <code>bbox_latlon</code>. The map is then drawn on the local UTM grid.
+    Your LiDAR must be in that same grid.</div>
+</section>
+
+<section id="lidar">
+  <h2><span class="n">3</span>Get LiDAR (optional, but you want it)</h2>
+  <p>Without LiDAR the map has no contours, form lines or cliffs, and the green comes only from OSM. With it you get
+     everything in the “From LiDAR” box above.</p>
+  <h3>England (free, Environment Agency)</h3>
+  <ol class="steps">
+    <li>Go to the <a href="https://environment.data.gov.uk/DefraDataDownload/?Mode=survey">Defra Survey Data Download</a>.</li>
+    <li>Draw a box round your area (or upload a shape) and get the list of available data.</li>
+    <li>Choose <b>National LIDAR Programme Point Cloud</b> (newest year) and download the 5 km tiles.
+        Tiles are named by OS grid square, for example <code>SE0025</code>.</li>
+    <li>Unzip and put the <code>.laz</code> files in the <span class="path">lidar</span> folder (sub-folders are fine).</li>
+  </ol>
+  <div class="tip"><b>Not sure which tiles?</b> Make the map once without LiDAR. In Great Britain the tool prints the
+    names of the 5 km tiles the map needs, for example <code>LiDAR tiles needed for this area: SE0025</code>.</div>
+  <h3>No point cloud for your area?</h3>
+  <p>Download a 1 m DTM instead (<b>LIDAR Composite DTM 1m</b> or <b>National LIDAR Programme DTM</b>, GeoTIFF) and put the
+     <code>.tif</code> files in the <span class="path">dtm</span> folder. You get contours, form lines and cliffs, but no
+     LiDAR vegetation. The tool uses the point cloud if it finds one, and the DTM only if it doesn't.</p>
+  <p><b>Scotland:</b> <a href="https://remotesensingdata.gov.scot/">Scottish Remote Sensing Portal</a>.
+     <b>Wales:</b> <a href="https://datamap.gov.wales/">DataMapWales</a>.</p>
+  <p>You can keep LiDAR for many areas in the same folder; the tool reads only the files that cover the map. To use a
+     folder somewhere else, change <code>lidar:</code> in the area's .yaml file, e.g. <code>lidar: D:/LiDAR</code>.</p>
+</section>
+
+<section id="run">
+  <h2><span class="n">4</span>Make the map</h2>
+  <ol class="steps">
+    <li>Double-click <b>Make Sprint Map.bat</b>. (If Windows shows “Windows protected your PC”, click
+        <b>More info</b> → <b>Run anyway</b>.)</li>
+    <li>It lists the areas in the <span class="path">areas</span> folder. Type the name of yours, e.g. <kbd>town_park</kbd>, and press <kbd>Enter</kbd>.
+        <br>Or drag your <code>.yaml</code> file and drop it on <b>Make Sprint Map.bat</b>.</li>
+    <li>It then lists the <b>aerial photos</b> available for your area, with the date each one was taken and
+        whether it is <b>leaf-off</b> (November to April). Type the number of the one you want and press
+        <kbd>Enter</kbd>. Press <kbd>Enter</kbd> on its own for the suggested one (the newest leaf-off photo), or type
+        <kbd>0</kbd> for none. The first time for a new area, it takes about half a minute to find the dates.
+        Downloading the photo then takes a minute or two.</li>
+    <li>Wait. A small sprint area takes about a minute with LiDAR; a large moorland area a few minutes.
+        When it finishes, the new output folder opens.</li>
+  </ol>
+  <p>A run looks like this:</p>
+<pre>Map 'Town_Park': 1040 x 720 m = 260 x 180 mm at 1:4000 (EPSG:27700)
+Output folder: ...\output\Town_Park_2026-12-09_2130
+Aerial photo (Esri World Imagery Wayback) ...
+  checking capture dates in 180 Wayback releases ...
+
+   #  Captured     Season     Pixel   Provider     Release (published)
+   1  2024-08-02   leaf-on    0.25 m  Getmapping   ...
+   2  2023-03-14   leaf-off   0.25 m  Getmapping   ...  &lt;- suggested
+   3  2021-06-20   leaf-on    0.50 m  Maxar        ...
+
+Pick an aerial photo by number (Enter = 2, 0 = none): <kbd>2</kbd>
+  downloading 380 tiles at zoom 19 ...
+  saved Town_Park_aerial_2023-03-14.jpg
+OpenStreetMap data ...
+  asking overpass-api.de ...
+  3,412 OSM features
+Reading LiDAR (1 file) ...
+Vegetation ...
+OSM features ...
+Contours (2.5 m) ...
+Form lines (1.25 m) ...
+Cliffs and retaining walls ...
+  48 rock cliffs, 95 retaining walls (51 x 515, 44 x 513.2), 12 dropped at water edges, 3 already OSM cliffs
+Saved ...\output\Town_Park_2026-12-09_2130\Town_Park.omap</pre>
+  <p>Every run makes a <b>new</b> folder in <span class="path">output</span> called <code>name_date_time</code>, so earlier maps are never overwritten. It contains:</p>
+  <table>
+    <tr><th>File</th><th>What it is</th></tr>
+    <tr><td><code>Name.omap</code></td><td>The map. Open it in OOM.</td></tr>
+    <tr><td><code>Name_preview.png</code></td><td>A rough picture of the map to check quickly (point symbols are not shown).</td></tr>
+    <tr><td><code>Name_hillshade.png</code>, <code>_slope.png</code>, <code>_vegheight.png</code>, <code>_undergrowth.png</code></td>
+        <td>Background images (with .pgw position files) that OOM loads as templates. Only made when there is LiDAR or a DTM.</td></tr>
+    <tr><td><code>Name_aerial_DATE.jpg</code></td><td>The aerial photo you chose (with a .jgw position file), loaded in OOM as a
+        template. <code>_source.txt</code> next to it says when it was taken and where it came from. For your own use only.</td></tr>
+    <tr><td><code>osm_data.json</code></td><td>The OpenStreetMap data that was used.</td></tr>
+    <tr><td><code>build_report.txt</code></td><td>What was used and how many contours, cliffs and walls were made.</td></tr>
+  </table>
+</section>
+
+<section id="oom">
+  <h2><span class="n">5</span>Open it in OpenOrienteering Mapper</h2>
+  <ol class="steps">
+    <li>Open <code>Name.omap</code> in OOM. Keep the images in the same folder as the .omap so OOM finds them.</li>
+    <li>Turn the background images on or off with <b>Templates → Template setup window</b>. The hillshade is the most useful for checking contours and cliffs.</li>
+    <li>To trace from the aerial photo, tick it in the Template setup window and hide the other images. Its
+        opacity slider there lets you see the map and the photo together. If the map seems to sit off the photo by a
+        few metres, trust the LiDAR images and the field check: the photos are not always exactly in place, especially on steep ground.</li>
+    <li>Set magnetic north: <b>Map → Georeferencing</b>, then <b>Declination: Lookup</b>.</li>
+    <li>The objects are in three map parts (<b>Map → Map parts</b>): “Vegetation”, “Man-made and water (OSM)” and
+        “Landforms (LiDAR)”, so you can hide or lock one while you edit another.</li>
+    <li>Add the copyright note to the printed map: <b>“© OpenStreetMap contributors”</b> (see <a href="#licence">Licences</a>).</li>
+  </ol>
+</section>
+
+<section id="aerial">
+  <h2>Aerial photo template (choose the season)</h2>
+  <p>When the map is made, the tool first offers an aerial photo of the area from
+     <a href="https://livingatlas.arcgis.com/wayback/">Esri World Imagery Wayback</a>, which keeps every version of
+     Esri's imagery since 2014. Different versions hold photos taken at different times of year. It lists the
+     photos available for your area with the date each was <b>taken</b>, marking <b>leaf-off</b> ones
+     (November to April). Those show paths, walls and ground detail under trees far better than summer ones.</p>
+  <ol class="steps">
+    <li>Type the number of the photo you want and press Enter. Press Enter on its own for the suggested one
+        (the newest leaf-off photo), or type 0 for none. The map is then made as usual.</li>
+    <li>The photo is saved next to the map as <code>Name_aerial_DATE.jpg</code> with a <code>.jgw</code> world file,
+        and added to the .omap as a template, already in the right place.</li>
+    <li>To get just a photo without making a map, double-click <b>Aerial Photo Only.bat</b>. Or run
+        <code>.venv\Scripts\python.exe tool\aerial.py areas\NAME.yaml --list</code> to see the list only.</li>
+  </ol>
+  <p>Set it in the area's .yaml file if you don't want to be asked:
+     <code>aerial: auto</code> (newest leaf-off), <code>aerial: 2023-03-14</code> (a capture date from the list),
+     or <code>aerial: off</code>.</p>
+  <p class="note"><b>Please note:</b> the photo is Esri's imagery. Use it only as your own drawing template.
+     Don't print it, publish it or share the photo file. Share the map you draw instead.</p>
+</section>
+
+<section id="symbols">
+  <h2>Where things come from</h2>
+  <p>How OpenStreetMap tags become ISSprOM 2019-2 symbols. Roads in OSM are centre lines, so they are widened into
+     paved areas using their <code>width</code> tag or a typical width for the road type.</p>
+  <table>
+    <tr><th>OpenStreetMap</th><th>Map symbol</th></tr>
+    <tr><td><code>building=*</code></td><td><span class="sw" style="background:#555"></span>521 Building (<code>building=roof</code> → 522 Canopy)</td></tr>
+    <tr><td>Roads: <code>highway=residential</code>, <code>service</code>, <code>unclassified</code>, <code>tertiary</code>, <code>pedestrian</code> …; car parks, squares, pedestrian areas, platforms, hard-surfaced pitches; <code>sidewalk=both/left/right</code> adds 2 m pavement</td><td><span class="sw" style="background:#e8d5b5"></span>501.5 Paved area, light traffic</td></tr>
+    <tr><td><code>highway=primary</code>, <code>secondary</code>, <code>trunk</code>, <code>motorway</code> (A and B roads)</td><td><span class="sw" style="background:#d9b88f"></span>501.11 Paved area, heavy traffic</td></tr>
+    <tr><td><code>highway=footway</code> / <code>cycleway</code> (paved unless a <code>surface</code> tag says otherwise); paved paths</td><td>501.6 Paved footprint 1.4 m (501.7 2 m for cycleways and wide paths)</td></tr>
+    <tr><td><code>highway=track</code>, <code>bridleway</code>, wide unpaved paths</td><td>505.2 Unpaved track 2 m</td></tr>
+    <tr><td><code>highway=path</code> and unpaved footways</td><td>506 Small unpaved path</td></tr>
+    <tr><td>Paths tagged <code>informal=yes</code> or poor <code>trail_visibility</code></td><td>507 Less distinct small path</td></tr>
+    <tr><td><code>highway=steps</code></td><td>532.6 Stairway</td></tr>
+    <tr><td><code>barrier=wall</code> (515 if <code>height</code> ≥ 1.5 m; <code>city_wall</code> always 515)</td><td>513.1 Passable wall / 515 Impassable wall</td></tr>
+    <tr><td><code>barrier=retaining_wall</code> — height from LiDAR, or the <code>height</code> tag</td><td>513.2 Retained wall / 515 if ≥ 1.5 m</td></tr>
+    <tr><td><code>barrier=fence</code>, <code>railing</code>, <code>guard_rail</code> (518 if tall, palisade or security)</td><td>516 Passable fence / 518 Impassable fence</td></tr>
+    <tr><td><code>barrier=hedge</code></td><td><span class="sw" style="background:#3db83d"></span>410.1 Impassable vegetation (hedge)</td></tr>
+    <tr><td><code>natural=water</code>, reservoirs, basins, outdoor pools, rivers and canals (widened from their centre line if there's no water area)</td><td><span class="sw" style="background:#4fb8f0"></span>301 Uncrossable water (5 m wide or more, or over 2000 m²) / <span class="sw" style="background:#8fd0f5"></span>302 Crossable water</td></tr>
+    <tr><td><code>waterway=stream</code> / <code>ditch</code>, <code>drain</code></td><td>305 Small watercourse / 306 Minor watercourse</td></tr>
+    <tr><td><code>natural=wetland</code></td><td><span class="sw" style="background:#a8d8f0"></span>308 Marsh (on 403 rough open land)</td></tr>
+    <tr><td><code>natural=wood</code>, <code>landuse=forest</code> (plus LiDAR canopy)</td><td><span class="sw" style="background:#fff"></span>405 Forest (white), with <span class="sw" style="background:#c4f0b0"></span>406 / <span class="sw" style="background:#8cd97a"></span>408 green from LiDAR undergrowth</td></tr>
+    <tr><td><code>natural=heath</code>, <code>moor</code>, <code>fell</code>, <code>grassland</code>, <code>scrub</code>, <code>wetland</code>; brownfield and greenfield land</td><td><span class="sw" style="background:#ffe8a8"></span>403 Rough open land (scrub without LiDAR → 406 slow running)</td></tr>
+    <tr><td>All other open ground: fields, parks, lawns</td><td><span class="sw" style="background:#ffba36"></span>401 Open land</td></tr>
+    <tr><td><code>landuse=orchard</code> / <code>allotments</code>, <code>vineyard</code>, <code>plant_nursery</code></td><td>413 Orchard / 412 Cultivated land</td></tr>
+    <tr><td>Substations, power plants, construction sites, military land, covered reservoirs, water works, prisons, private gardens (<code>leisure=garden</code> + <code>access=private</code>, <code>garden:type=residential</code>)</td><td><span class="sw" style="background:#b5b568"></span>520 Area that shall not be entered</td></tr>
+    <tr><td><code>natural=cliff</code> — height measured in the LiDAR</td><td>201 Impassable cliff (2 m or more) / 202.1 Passable rock face</td></tr>
+    <tr><td><code>railway=rail</code> (one line per railway) / <code>tram</code></td><td>509.1 Railway / 509.2 Tramway</td></tr>
+    <tr><td><code>power=line</code> / <code>minor_line</code>, aerialways</td><td>511 Major power line / 510 Power line</td></tr>
+    <tr><td><code>natural=spring</code>; wells, fountains, drinking water; masts, towers, chimneys, wind turbines; cairns, trig points, memorials, boundary stones, statues; <code>natural=tree</code> outside woods</td><td>312 Spring; 311 Well/fountain; 524 High tower; 526 Cairn/monument; 417 Prominent tree</td></tr>
+    <tr><td><code>natural=bare_rock</code>, <code>scree</code>, <code>stone</code> — only if <code>rock: true</code></td><td>214 Bare rock, 210 Stony ground, 205 Large boulder</td></tr>
+  </table>
+  <h3>Walls next to paths</h3>
+  <p>At 1:4000 a 3 m walled lane is only 0.75 mm wide on paper, too narrow for the path and both wall symbols. So the
+     path stays where it is and any wall, fence or hedge closer than the symbols allow is pushed sideways to leave a 0.15 mm gap.
+     Where a path crosses a wall, fence or hedge, a gap is cut in it (the gate or stile). Where a path just ends at a wall, the
+     wall is left alone.</p>
+  <h3>From the LiDAR</h3>
+  <ul>
+    <li><b>Contours</b> every 2.5 m (index every 12.5 m), cut at buildings; <b>form lines</b> at 1.25 m only where they show a
+        shape, chosen the way Karttapullautin (MapAnt) does.</li>
+    <li><b>Cliffs</b> found the Karttapullautin way: pairs of ground points a few metres apart with a sharp drop.
+        2 m or more → 201 impassable; smaller → 202.1 / 202.</li>
+    <li><b>Retaining walls:</b> a LiDAR “cliff” that runs within 2 m of a wall, fence, building, paved edge, road or
+        embankment is a retaining wall. Its height is measured across it: over 1.5 m → 515, otherwise 513.2 with the
+        half-dot on the low side. Drops along water edges are left out.</li>
+    <li><b>Forest</b> where the LiDAR shows tree canopy, and <b>green</b> (406 / 408) where there are many returns 0.4–2.5 m
+        above the ground inside forest and scrub.</li>
+  </ul>
+</section>
+
+<section id="check">
+  <h2>Checking the map</h2>
+  <p>OpenStreetMap is made by volunteers, so how good your map is depends on how well the area is mapped. The commonest gaps:</p>
+  <ul>
+    <li><b>Walls, fences, hedges and gates</b> are often missing. Without them, LiDAR steps along garden walls can come out as rock cliffs.</li>
+    <li><b>Private gardens</b> are rarely mapped. Try <code>residential_as_gardens: true</code> (see <a href="#settings">Settings</a>) on housing estates, then check every edge.</li>
+    <li><b>Road and pavement widths</b> are estimates unless OSM has <code>width</code> or <code>sidewalk</code> tags.</li>
+    <li><b>Small paths</b>, alleys (snickets/ginnels), steps and underpasses.</li>
+    <li><b>Green</b> from leaf-off (winter) LiDAR, and whether cliffs are really impassable: 201 is forbidden to cross in a sprint.</li>
+    <li>Gaps cut where a path crosses a wall or fence: check there really is a gate or stile.</li>
+    <li>Bridges, tunnels and underpasses are not drawn: roads in tunnels are left out and bridges are drawn as normal paved area.</li>
+  </ul>
+  <div class="tip"><b>Fix it at the source.</b> If something is missing, you can add it to OpenStreetMap yourself
+    (free account at <a href="https://www.openstreetmap.org">openstreetmap.org</a>, then <b>Edit</b>). Make the map again a few minutes later
+    and it will be there — and better for everyone else too.</div>
+</section>
+
+<section id="settings">
+  <h2>Settings you can change</h2>
+  <p>All settings live in the area's <code>.yaml</code> file. Anything you leave out uses the default.</p>
+  <table>
+    <tr><th>Setting</th><th>Default</th><th>What it does</th></tr>
+    <tr><td><code>osm: residential_as_gardens</code></td><td><code>false</code></td><td><code>true</code> treats ground inside housing areas (<code>landuse=residential</code>) that has nothing else mapped as private gardens (520).</td></tr>
+    <tr><td><code>osm: trees</code></td><td><code>true</code></td><td>Draw single mapped trees outside woods as 417.</td></tr>
+    <tr><td><code>osm: rock</code></td><td><code>false</code></td><td>Draw OSM bare rock, scree and stones.</td></tr>
+    <tr><td><code>osm: wall_impassable_height</code></td><td><code>1.5</code></td><td>OSM walls with a <code>height</code> tag at least this many metres become 515.</td></tr>
+    <tr><td><code>osm_file</code></td><td>(download)</td><td>Use a saved OSM file instead of downloading — see <a href="#problems">Problems</a>.</td></tr>
+    <tr><td><code>contour_interval</code></td><td><code>2.5</code></td><td>Contour interval in metres (ISSprOM allows 2 or 2.5).</td></tr>
+    <tr><td><code>scale</code></td><td><code>4000</code></td><td>Map scale. The ISSprOM symbol set is made for 1:4000; OOM can print at 1:3000 or 1:5000.</td></tr>
+    <tr><td><code>uncrossable_water_width</code></td><td><code>5.0</code></td><td>Water areas narrower than this (m) are 302 crossable.</td></tr>
+    <tr><td><code>vegetation: green1 / green2</code></td><td><code>0.22 / 0.35</code></td><td>Share of LiDAR returns in the undergrowth layer for 406 / 408. Raise them for less green.</td></tr>
+    <tr><td><code>cliffs: impassable_height</code></td><td><code>2.0</code></td><td>Smallest drop (m) for a 201 impassable cliff.</td></tr>
+    <tr><td><code>retaining_walls: impassable_height</code></td><td><code>1.5</code></td><td>Retaining walls at least this high (m) become 515.</td></tr>
+    <tr><td><code>path_clearance: gap_mm</code></td><td><code>0.15</code></td><td>Smallest gap on paper (mm) between a path and a wall beside it. <code>path_clearance: enabled: false</code> leaves walls where OSM has them.</td></tr>
+    <tr><td><code>aerial</code></td><td><code>ask</code></td><td><code>ask</code> = show the list of photos and ask;
+        <code>auto</code> = newest leaf-off photo without asking; a date such as <code>2023-03-14</code> = that photo;
+        <code>off</code> = no photo.</td></tr>
+    <tr><td><code>aerial: resolution / zoom</code></td><td><code>0.25 / 19</code></td><td>Pixel size (m) of the saved photo and the
+        tile detail level to download. Write them as<br><code>aerial:</code><br><code>&nbsp;&nbsp;choose: ask</code><br><code>&nbsp;&nbsp;resolution: 0.25</code></td></tr>
+    <tr><td><code>form_lines: enabled</code></td><td><code>true</code></td><td><code>false</code> = no form lines.</td></tr>
+  </table>
+  <p>Example — add these lines to the area file to set two of them:</p>
+<pre><span class="c"># fewer green areas, and no form lines</span>
+vegetation:
+  green1: 0.28
+  green2: 0.42
+form_lines:
+  enabled: false</pre>
+  <div class="warn">In <code>.yaml</code> files the spaces at the start of a line matter: settings under a heading
+    (like <code>green1:</code> under <code>vegetation:</code>) must be indented with two spaces, never a tab.</div>
+</section>
+
+<section id="problems">
+  <h2>Problems</h2>
+  <h3>“Python was not found”</h3>
+  <p>Install Python from <a href="https://www.python.org/downloads/">python.org</a> with <b>Add python.exe to PATH</b> ticked, close the black window and run <b>Make Sprint Map.bat</b> again.</p>
+  <h3>Installing the packages failed</h3>
+  <p>Check the internet connection and run it again. If it still fails, delete the <code>.venv</code> folder inside
+     SprintMap OSM (you may need to show hidden items in File Explorer) and try once more. On an ARM PC, make sure the
+     64-bit x64 Python is installed.</p>
+  <h3>“Could not download OpenStreetMap data”</h3>
+  <p>The free Overpass servers are sometimes busy. Wait a few minutes and try again. If the area has been made before,
+     the tool uses the data from the last run. Or download the data yourself:</p>
+  <ol class="steps">
+    <li>Go to <a href="https://www.openstreetmap.org/export">openstreetmap.org/export</a>, choose
+        “Manually select a different area”, drag a box a little bigger than your map and click <b>Export</b>.</li>
+    <li>Save <code>map.osm</code> next to the areas folder and add <code>osm_file: ../map.osm</code> to the area's .yaml file.</li>
+  </ol>
+  <h3>“no aerial photo: …”</h3>
+  <p>The map is still made, just without the photo. Usually it means the Esri servers couldn't be reached (check
+     your internet connection and try again later). Run <b>Aerial Photo Only.bat</b> to get the photo on its own afterwards,
+     then open it in OOM with <b>Templates → Open template</b>. If you see “Wayback has no capture information for this area”,
+     the photo dates couldn't be read: note the message and the area, and set <code>aerial: off</code> for now.</p>
+  <h3>“No LiDAR or DTM covering the map was found”</h3>
+  <p>The files in the <span class="path">lidar</span> folder don't cover the map area. Check the tile names it prints and that the
+     <code>lidar:</code> line in the .yaml file points at the right folder.</p>
+  <h3>“Can't read the grid reference” / the map is in the wrong place</h3>
+  <p>Grid references need two letters and an even number of digits, in quotes: <code>"SE 02960 26085"</code>.
+     Latitude/longitude go in square brackets, latitude first: <code>[53.7255, -1.9592]</code>.</p>
+  <h3>Very slow, or “MemoryError”</h3>
+  <p>The tool is made for sprint-sized areas. Maps over about 2 × 2 km need a lot of memory; split them into smaller areas.</p>
+</section>
+
+<section id="licence">
+  <h2>Licences and credits</h2>
+  <ul>
+    <li><b>OpenStreetMap</b> data is © OpenStreetMap contributors and available under the
+        <a href="https://www.openstreetmap.org/copyright">Open Database Licence</a>. Put
+        <b>“© OpenStreetMap contributors”</b> on any map you print or share.</li>
+    <li><b>Environment Agency LiDAR</b> is free under the Open Government Licence. Credit it on the map, e.g.
+        “Contains Environment Agency data © Environment Agency copyright and/or database right”.</li>
+    <li><b>Aerial photos</b> come from Esri World Imagery Wayback (sources: Esri, Maxar, Earthstar Geographics and the
+        GIS User Community), under <a href="https://www.esri.com/en-us/legal/terms/full-master">Esri's terms of use</a>.
+        They are for use as a drawing template only.</li>
+    <li>The <b>ISSprOM 2019-2 symbol set</b> comes from OpenOrienteering Mapper (GPL-3.0).</li>
+    <li>Contour, form-line and cliff methods follow <a href="https://github.com/karttapullautin/karttapullautin">Karttapullautin</a> (the program behind MapAnt).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer><div class="wrap">Sprint map from OpenStreetMap, December 2026. Made for sharing between orienteers: a starting point for a map, not a finished one.</div></footer>
+</body>
+</html>
